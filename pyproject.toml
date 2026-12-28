@@ -40,6 +40,7 @@ source = ["src/task_tracker"]
 branch = true
 omit = [
     "src/task_tracker/cli/__init__.py",
+    "src/task_tracker/__main__.py",
 ]
 
 [tool.coverage.report]
