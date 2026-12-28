@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-sprint-tracker"
+version = "1.0.0"
+description = "Aplikasi Manajemen Tugas & Sprint berbasis prinsip SOLID, unit testing otomatis, dan CI/CD"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Alif Bimantara", email = "64616155+Alif35@users.noreply.github.com" },
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+task-tracker = "task_tracker.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "unit: Unit tests verifying isolated domain, service, and SOLID contracts",
+    "integration: End-to-end tests verifying CLI and JSON persistence workflows",
+]
+
+[tool.coverage.run]
+source = ["src/task_tracker"]
+branch = true
+omit = [
+    "src/task_tracker/cli/__init__.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "\\.\\.\\.",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

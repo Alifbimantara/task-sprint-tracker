@@ -1,0 +1,34 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Linting & type checking
+.ruff_cache/
+.mypy_cache/
+
+# Local runtime data
+*.json
+!tests/**/*.json
+.task-tracker/
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
